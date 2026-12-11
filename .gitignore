@@ -1,0 +1,14 @@
+target/
+*.class
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+.env
+# personal task data created when the app runs
+data/tasks.csv
+*.bak
+*.tmp

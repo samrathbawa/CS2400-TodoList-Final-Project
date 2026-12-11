@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>edu.cpp.cs2400</groupId>
-    <artifactId>dsa-project-starter</artifactId>
+    <artifactId>todo-list</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 
     <properties>
@@ -24,7 +24,20 @@
     </dependencies>
 
     <build>
+        <finalName>todo-list</finalName>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.1</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>edu.cpp.cs2400.todo.Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -34,6 +47,9 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.3.0</version>
+                <configuration>
+                    <mainClass>edu.cpp.cs2400.todo.Main</mainClass>
+                </configuration>
             </plugin>
         </plugins>
     </build>
