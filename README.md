@@ -59,8 +59,9 @@ Sorting the sample tasks by priority (menu option 5, then 1):
           Milk, eggs, "good" coffee
 ```
 
-A full session and how to reproduce it are in [demo/](demo/README.md).
+A demo video is in [demo/CS2400_To-Do_List_Demo.mp4](demo/CS2400_To-Do_List_Demo.mp4).
 
+Here is also a link to the [demo video](https://drive.google.com/file/d/1vhQUuG4AgRLiq6yhNrUyDRzH3LD-1qzC/view?usp=sharing)
 ## Documentation
 
 - [Design](docs/DESIGN.md): diagram, data structures, algorithms, file format
