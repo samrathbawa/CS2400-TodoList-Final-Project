@@ -1,0 +1,7 @@
+id,title,notes,status,priority,dueDate
+1,"Midterm exam review","Chapters 1-6, linked lists and heaps",OPEN,HIGH,2026-12-10
+2,"Buy groceries","Milk, eggs, ""good"" coffee",OPEN,LOW,
+3,"Submit CS 2400 project","Check the clean clone first",OPEN,URGENT,2026-12-11
+4,"Return library books","",DONE,MEDIUM,2026-12-01
+5,"Email study group","",OPEN,URGENT,2026-12-09
+6,"Plan winter trip","",OPEN,LOW,2027-01-05
