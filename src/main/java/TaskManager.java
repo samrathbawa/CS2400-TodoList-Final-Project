@@ -91,7 +91,20 @@ public class TaskManager {
         return filter(task -> task.dueDate() != null && (from == null || !task.dueDate().isBefore(from)) && (to == null || !task.dueDate().isAfter(to)));
     }
 
-    // order returned is based on when they were added and not by status or due date
+    public DoublyLinkedList<Task> sorted(Comparator<Task> order) {
+        return MergeSort.sort(tasks, order);
+    }
+
+    public DoublyLinkedList<Task> nextTasks(int count, LocalDate today) {
+        MinHeap<Task> heap = new MinHeap<>(filter(task -> task.status() == Status.OPEN), TaskOrder.nextTask(today));
+        DoublyLinkedList<Task> result = new DoublyLinkedList<>();
+        while (result.size() < count && !heap.isEmpty()) {
+            result.addLast(heap.removeMin());
+        }
+        return result;
+    }
+
+    // order returned is based on when they were added
     public DoublyLinkedList<Task> all() {
         return filter(task -> true);
     }

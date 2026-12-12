@@ -17,6 +17,10 @@ class DataStructureTest {
         return list;
     }
 
+    private static DoublyLinkedList<Integer> sort(DoublyLinkedList<Integer> list) {
+        return MergeSort.sort(list, Comparator.naturalOrder());
+    }
+
     // Reads the list both ways to test the links and tail
     private static <T> void assertContents(List<T> expected, DoublyLinkedList<T> list) {
         List<T> forward = new ArrayList<>();
@@ -50,5 +54,66 @@ class DataStructureTest {
     @Test
     void iteratorThrowsPastTheEnd() {
         assertThrows(NoSuchElementException.class, () -> listOf().iterator().next());
+    }
+
+    @Test
+    void sortsEmptyAndSingleLists() {
+        assertContents(List.of(), sort(listOf()));
+        assertContents(List.of(7), sort(listOf(7)));
+    }
+
+    @Test
+    void sortLeavesSourceUnchanged() {
+        DoublyLinkedList<Integer> source = listOf(3, 1, 2);
+        assertContents(List.of(1, 2, 3), sort(source));
+        assertContents(List.of(3, 1, 2), source);
+    }
+
+    @Test
+    void sortIsStable() {
+        DoublyLinkedList<String> words = new DoublyLinkedList<>();
+        for (String word : List.of("bb1", "a1", "bb2", "a2", "bb3")) {
+            words.addLast(word);
+        }
+        assertContents(List.of("a1", "a2", "bb1", "bb2", "bb3"), MergeSort.sort(words, Comparator.comparing(String::length)));
+    }
+
+    @Test
+    void sortAndHeapMatchLibrarySortOnRandomInput() {
+        Random random = new Random(2400);
+        for (int n = 0; n <= 200; n++) {
+            List<Integer> expected = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                expected.add(random.nextInt(50)); // small range, so there are many duplicates
+            }
+            DoublyLinkedList<Integer> list = listOf(expected.toArray(new Integer[0]));
+            expected.sort(null);
+
+            assertContents(expected, sort(list));
+
+            MinHeap<Integer> heap = new MinHeap<>(list, Comparator.naturalOrder());
+            List<Integer> removed = new ArrayList<>();
+            while (!heap.isEmpty()) {
+                removed.add(heap.removeMin());
+            }
+            assertEquals(expected, removed);
+        }
+    }
+
+    @Test
+    void sortHandlesLargeList() {
+        DoublyLinkedList<Integer> list = new DoublyLinkedList<>();
+        for (int i = 100_000; i > 0; i--) {
+            list.addLast(i);
+        }
+        DoublyLinkedList<Integer> sorted = sort(list);
+        assertEquals(Integer.valueOf(1), sorted.head.value);
+        assertEquals(Integer.valueOf(100_000), sorted.tail.value);
+    }
+
+    @Test
+    void emptyHeapThrows() {
+        MinHeap<Integer> heap = new MinHeap<>(List.<Integer>of(), Comparator.naturalOrder());
+        assertThrows(NoSuchElementException.class, heap::removeMin);
     }
 }

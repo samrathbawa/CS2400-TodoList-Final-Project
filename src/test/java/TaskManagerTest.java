@@ -142,4 +142,44 @@ class TaskManagerTest {
         assertEquals(List.of(1, 2, 3, 4), ids(manager.filterByDueDate(null, null)));
         assertThrows(IllegalArgumentException.class, () -> manager.filterByDueDate(TODAY, TODAY.minusDays(1)));
     }
+
+    @Test
+    void prioritySortPutsUrgentFirstAndBreaksTies() {
+        add("Low", Priority.LOW, TODAY);
+        add("Urgent, no date", Priority.URGENT, null);
+        add("Urgent, later", Priority.URGENT, TODAY.plusDays(5));
+        add("Urgent, sooner", Priority.URGENT, TODAY.plusDays(1));
+        add("Urgent, sooner, added last", Priority.URGENT, TODAY.plusDays(1));
+        assertEquals(List.of(4, 5, 3, 2, 1), ids(manager.sorted(TaskOrder.BY_PRIORITY)));
+        assertEquals(List.of(1, 2, 3, 4, 5), ids(manager.all()), "stored order is unchanged");
+    }
+
+    @Test
+    void dateSortPutsUndatedLastAndTitleSortIgnoresCase() {
+        add("banana", Priority.LOW, null);
+        add("Cherry", Priority.LOW, TODAY.plusDays(1));
+        add("apple", Priority.LOW, TODAY);
+        assertEquals(List.of(3, 2, 1), ids(manager.sorted(TaskOrder.BY_DUE_DATE)));
+        assertEquals(List.of(3, 1, 2), ids(manager.sorted(TaskOrder.BY_TITLE)));
+    }
+
+    @Test
+    void nextTasksFollowGreedyRuleAndSkipDoneTasks() {
+        add("Urgent, future", Priority.URGENT, TODAY.plusDays(1));
+        add("Low, overdue", Priority.LOW, TODAY.minusDays(1));
+        add("High, today", Priority.HIGH, TODAY);
+        add("Done", Priority.URGENT, TODAY);
+        add("Urgent, future, same date", Priority.URGENT, TODAY.plusDays(1));
+        manager.setStatus(4, Status.DONE);
+        assertEquals(List.of(3, 2, 1, 5), ids(manager.nextTasks(10, TODAY)));
+        assertEquals(List.of(3), ids(manager.nextTasks(1, TODAY)));
+    }
+
+    @Test
+    void emptyManagerGivesEmptyViews() {
+        assertTrue(manager.all().isEmpty());
+        assertTrue(manager.sorted(TaskOrder.BY_PRIORITY).isEmpty());
+        assertTrue(manager.nextTasks(3, TODAY).isEmpty());
+        assertTrue(manager.searchTitle("x").isEmpty());
+    }
 }
